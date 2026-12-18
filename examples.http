@@ -1,0 +1,59 @@
+@base = http://localhost:3000
+# Troque os IDs abaixo pelos IDs reais retornados pela API.
+
+### Health check
+GET {{base}}/health
+
+### Listar motoristas disponíveis
+GET {{base}}/api/drivers?status=available
+
+### Criar motorista
+POST {{base}}/api/drivers
+Content-Type: application/json
+
+{
+  "name": "Ana Souza",
+  "email": "ana.souza@exemplo.com",
+  "phone": "(48) 99999-0001",
+  "vehicle_model": "Chevrolet Onix",
+  "vehicle_plate": "ABC1D23",
+  "vehicle_color": "Branco"
+}
+
+### Criar passageiro
+POST {{base}}/api/riders
+Content-Type: application/json
+
+{
+  "name": "Miguel Mendez",
+  "email": "miguel@exemplo.com",
+  "phone": "(48) 99137-4429"
+}
+
+### Solicitar viagem (tarifa calculada no servidor: R$ 5 base + R$ 2,50/km, mínimo R$ 8)
+POST {{base}}/api/trips
+Content-Type: application/json
+
+{
+  "rider_id": "00000000-0000-0000-0000-000000000000",
+  "origin": "Palhoça, SC",
+  "destination": "São José, SC",
+  "distance_km": 12.5
+}
+
+### Aceitar viagem
+POST {{base}}/api/trips/00000000-0000-0000-0000-000000000000/accept
+Content-Type: application/json
+
+{
+  "driver_id": "00000000-0000-0000-0000-000000000000"
+}
+
+### Iniciar viagem
+POST {{base}}/api/trips/00000000-0000-0000-0000-000000000000/start
+
+### Finalizar viagem
+POST {{base}}/api/trips/00000000-0000-0000-0000-000000000000/finish
+
+### Cancelar viagem
+POST {{base}}/api/trips/00000000-0000-0000-0000-000000000000/cancel
